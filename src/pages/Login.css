@@ -1,0 +1,66 @@
+.login-container {
+  width: 100%;
+  max-width: 350px;
+  margin: 80px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-container h2 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+
+  border: none;
+  border-radius: 8px;
+  outline: none;
+
+  background: rgba(255,255,255,0.9);
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  transform: scale(1.05);
+}
+
+.google-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+
+  background: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+}

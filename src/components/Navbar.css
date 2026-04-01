@@ -1,0 +1,68 @@
+/* 🌈 Navbar */
+.navbar {
+  width: 100%;
+  /* padding: 12px 30px; */
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 💧 Logo */
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 1px;
+}
+
+/* 🔗 Nav Links */
+.nav-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 🔘 Buttons */
+.nav-links button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ✨ Hover */
+.nav-links button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 🎯 Active feel */
+.nav-links button:active {
+  transform: scale(0.95);
+}
+
+/* 🚪 Logout button special */
+.logout-btn {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+/* 👤 Profile button */
+.profile-btn {
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}

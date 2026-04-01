@@ -1,0 +1,74 @@
+/* 🌈 Background same as dashboard */
+.profile {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🧊 Card */
+.profile-card {
+  width: 350px;
+  padding: 30px;
+
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+
+  color: white;
+  text-align: center;
+}
+
+/* 👤 Heading */
+.profile-card h2 {
+  margin-bottom: 20px;
+}
+
+/* 📄 Info text */
+.profile-card p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* 🧾 Input */
+.profile-card input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+
+  border-radius: 10px;
+  border: none;
+  outline: none;
+
+  font-size: 14px;
+}
+
+/* 🔘 Button */
+.profile-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* ✨ Hover */
+.profile-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
