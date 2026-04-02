@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://hydrolog-water-backend.vercel.app/api",
   withCredentials: true // refresh token cookies ke liye IMPORTANT
 });
 
