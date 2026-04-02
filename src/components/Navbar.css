@@ -1,68 +1,111 @@
-/* 🌈 Navbar */
+/* 🌈 NAVBAR BASE */
 .navbar {
   width: 100%;
-  /* padding: 12px 30px; */
-
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  padding: 0 5%;
+  background: #0f172a; /* Dark theme compatible */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 2000; /* Sabse upar rahega */
+  box-sizing: border-box;
 }
 
-/* 💧 Logo */
-.logo {
-  font-size: 22px;
-  font-weight: 600;
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: white;
-  letter-spacing: 1px;
+  font-weight: 700;
+  font-size: 20px;
 }
 
-/* 🔗 Nav Links */
+/* 🔗 DESKTOP LINKS */
 .nav-links {
   display: flex;
-  gap: 12px;
-  align-items: center;
+  list-style: none;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  transition: 0.4s ease-in-out;
 }
 
-/* 🔘 Buttons */
 .nav-links button {
-  padding: 8px 16px;
+  padding: 10px 20px;
   border-radius: 10px;
   border: none;
-
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
   color: white;
-
-  font-size: 14px;
   font-weight: 500;
-
   cursor: pointer;
-  transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
-/* ✨ Hover */
-.nav-links button:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+/* 🍔 HAMBURGER (Visible only on Mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 2001; /* Menu ke bhi upar */
 }
 
-/* 🎯 Active feel */
-.nav-links button:active {
-  transform: scale(0.95);
+.bar {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: white;
+  border-radius: 10px;
+  transition: 0.3s ease;
 }
 
-/* 🚪 Logout button special */
-.logout-btn {
-  background: linear-gradient(135deg, #ff416c, #ff4b2b);
-}
+/* ========================= */
+/* 📱 MOBILE RESPONSIVE FIX  */
+/* ========================= */
 
-/* 👤 Profile button */
-.profile-btn {
-  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hamburger to X Animation */
+  .hamburger.active .bar:nth-child(2) { opacity: 0; }
+  .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* 📱 FULL SCREEN MOBILE MENU */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Shuru mein screen se bahar */
+    width: 100%;  /* Poori width consume karega */
+    height: 100vh;
+    background: #1e293b; /* Dark Slate */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    z-index: 2000;
+  }
+
+  .nav-links.open {
+    right: 0; /* Click karne par poori screen par aayega */
+  }
+
+  .nav-links li {
+    width: 80%; /* Buttons mobile par wide lagenge */
+    text-align: center;
+  }
+
+  .nav-links button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
 }

@@ -1,9 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Register from "./pages/register";
-import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import Profile from "./pages/userProfile";
+import Auth from "./pages/Auth";
 
 
 
@@ -13,8 +12,7 @@ function App() {
       {/* 🔝 Navbar har page pe dikhega */}
       <Navbar />
       <Routes>
-        <Route path="/" element={<Register />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Auth />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
       </Routes>

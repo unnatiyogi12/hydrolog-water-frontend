@@ -1,0 +1,204 @@
+/* 🌈 GLOBAL AUTH WRAPPER */
+.auth-page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Dark Radial Gradient for Premium Look */
+  background: radial-gradient(circle at top, #1e293b, #0f172a);
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* 🔄 TOGGLE SWITCH CONTAINER */
+.auth-toggle-container {
+  display: flex;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 6px;
+  border-radius: 16px;
+  margin-bottom: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  width: fit-content;
+}
+
+/* INDIVIDUAL TOGGLE BUTTONS */
+.toggle-btn {
+  padding: 12px 35px;
+  border: none;
+  background: transparent;
+  color: #64748b; /* Muted Slate */
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+/* ACTIVE STATE (Cyan Glow) */
+.toggle-btn.active {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0f172a;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+/* 🧊 DYNAMIC AUTH CARD (Login/Register) */
+.login-container, .register-container {
+  width: 100%;
+  max-width: 420px; /* Desktop width limit */
+  padding: 45px 35px;
+  
+  background: rgba(30, 41, 59, 0.6); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  animation: slideFade 0.5s ease-out;
+}
+
+.login-container h2, .register-container h2 {
+  color: #ffffff;
+  margin-bottom: 30px;
+  font-size: clamp(26px, 8vw, 32px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ✏️ NEON INPUTS */
+.login-container input, .register-container input {
+  width: 100%;
+  padding: 15px 18px;
+  margin: 10px 0;
+  
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  outline: none;
+  
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  font-size: 15px;
+  font-family: inherit;
+  transition: 0.3s ease;
+}
+
+.login-container input:focus, .register-container input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+  transform: translateY(-2px);
+}
+
+/* 🚀 ACTION BUTTON */
+.main-auth-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0f172a;
+  
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.main-auth-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(14, 165, 233, 0.4);
+  filter: brightness(1.1);
+}
+
+/* 📱 MOBILE RESPONSIVE FIXES */
+@media (max-width: 480px) {
+  .auth-page-wrapper {
+    padding: 20px 15px;
+    justify-content: flex-start; /* Mobile par top se start ho */
+    padding-top: 60px;
+  }
+
+  .auth-toggle-container {
+    margin-bottom: 25px;
+    width: 90%;
+    justify-content: center;
+  }
+
+  .toggle-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    flex: 1; /* Mobile par barabar width */
+  }
+
+  .login-container, .register-container {
+    padding: 30px 20px;
+    border-radius: 20px;
+    width: 100%;
+  }
+
+  .main-auth-btn {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+/* 🎭 ANIMATION */
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌐 GOOGLE BUTTON - Sleek & Modern */
+.google-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px; /* Logo aur text ke beech space */
+  
+  background: transparent !important; /* Transparent background professional lagta hai */
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px;
+  
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 🌈 HOVER EFFECT */
+.google-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 📱 MOBILE ADJUSTMENT */
+@media (max-width: 480px) {
+  .google-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+}

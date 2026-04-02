@@ -17,12 +17,12 @@ export default function Profile() {
         setUser(res.data.user);
         setAge(res.data.user.age || "");
       });
-  }, []);
+  }, [token]);
 
   // update profile
   const handleUpdate = async () => {
     try {
-      const res = await API.put(
+       await API.put(
         "/auth/update-profile",
         { age },
         {

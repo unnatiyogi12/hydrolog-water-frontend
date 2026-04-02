@@ -1,263 +1,221 @@
-/* 🌈 Background */
-body {
+/* 🌍 GLOBAL RESET */
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0f172a; /* Deep dark blue-black */
+  color: #f8fafc;
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #96a1d2, #b385e2);
+  overflow-x: hidden;
 }
 
-/* 📦 Dashboard */
+/* 📦 MAIN CONTAINER */
 .dashboard {
+  width: 100%;
+  padding: 100px 3% 40px; /* Minimal side margins for wide look */
   min-height: 100vh;
-  width: 100%;
-  padding: 40px 20px;
-  color: white;
-  text-align: center;
 }
 
-/* 👋 Heading */
 .dashboard h2 {
+  font-size: clamp(24px, 5vw, 32px);
   margin-bottom: 30px;
-  font-weight: 600;
+  text-align: left; /* Image ki tarah side alignment */
+  color: #38bdf8; /* Soft blue text */
 }
 
-/* 🧱 GRID LAYOUT */
+/* 🧱 GRID SYSTEM (The Layout Logic) */
 .grid-container {
-  width: 100%;
-  max-width: 1100px;
-  margin: auto;
-
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-/* 🧊 CARD BASE */
-.card {
   width: 100%;
-  padding: 25px;
-
-  background: rgba(255, 255, 255, 0.159);
-  backdrop-filter: blur(15px);
-
-  border-radius: 20px;
-
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-
-  transition: 0.3s;
+  gap: 25px;
+  /* Desktop: Main card takes more space, others fit alongside */
+  grid-template-columns: 1.5fr 1fr; 
 }
 
-.card:hover {
-  transform: translateY(-5px);
+/* 🧊 THE MODERN CARD */
+.card {
+  background: #1e293b; /* Sleek slate color */
+  border-radius: 28px;
+  padding: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
 }
 
-/* 💧 MAIN CARD */
+/* 💧 MAIN WATER TRACKER (Stretched Wide) */
 .main-card {
-  grid-column: 1 / -1;
-}
-
-/* 📊 GRAPH CARD */
-.chart-card {
-  grid-column: 1 / -1;
-}
-
-/* 🔥 SMALL CARDS */
-.small-card {
+  grid-column: 1 / -1; /* Start by making it full width */
   text-align: center;
 }
 
-/* 🔽 INPUT */
+/* 🔼 INPUT SECTION (Age, Profile, Select) */
 .input-section {
   display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: space-between; /* Items ko door-door failata hai */
+  align-items: center;
+  margin-bottom: 40px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
 }
 
-/* 🧾 INPUT FIELDS */
-.input-section input,
+.input-section > * {
+  flex: 1; /* Saare inputs barabar width lenge */
+  min-width: 200px;
+}
+
+.input-section input, 
 .input-section select {
-  flex: 1;
-  padding: 10px;
-
-  border-radius: 10px;
-  border: none;
-  outline: none;
-
-  font-size: 14px;
-}
-
-/* 💧 TITLE */
-.card h3 {
-  margin-bottom: 10px;
-}
-
-/* 📊 TEXT */
-.card p {
-  margin: 8px 0;
+  background: #334155;
+  border: 1px solid #475569;
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
   font-size: 15px;
+  outline: none;
 }
 
-/* 📈 PROGRESS BAR */
+/* 📊 TEXT & TITLES */
+.card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #00e5ff;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* 📈 PROGRESS BAR (Neon Glow) */
 .progress-container {
   width: 100%;
-  height: 14px;
-  background: rgba(255,255,255,0.2);
-  border-radius: 20px;
-  margin: 15px 0;
+  height: 20px;
+  background: #334155;
+  border-radius: 50px;
+  margin: 30px 0;
   overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
 }
 
 .progress-bar {
   height: 100%;
-  border-radius: 20px;
-  transition: width 0.4s ease-in-out;
+  border-radius: 50px;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.6); /* Cyan Glow */
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 🎯 STATUS */
-.status {
-  font-weight: 500;
-  margin-bottom: 15px;
-}
-
-/* 🔘 BUTTONS */
-.card button {
-  width: auto;
-  min-width: 140px;
-
-  padding: 10px 18px;
-  margin-top: 12px;
-
-  border: none;
-  border-radius: 10px;
-
-  background: linear-gradient(135deg, #ff7a18, #ffb347);
-  color: white;
-
-  font-size: 14px;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: 0.3s;
-}
+/* 🔘 BUTTONS (Modern Gradient) */
 .btn-group {
   display: flex;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 15px;
+  margin-top: 20px;
 }
+
+.card button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #0f172a;
+  transition: 0.3s;
+}
+.button{
+    margin:  5px;
+}
+
 .card button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
 }
 
-/* 🚪 LOGOUT */
-.logout-btn {
-  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+/* Profile button specific */
+.profile-btn {
+  background: #334155 !important;
+  color: white !important;
+  border: 1px solid #475569 !important;
 }
 
-.age-input-box {
+/* 📊 CHART AREA */
+.chart-card {
+  grid-column: 1 / -1; /* Graph full width consume karega */
+  min-height: 400px;
+}
+
+
+/* 📱 RESPONSIVE MEDIA QUERIES */
+/* 🧊 SMALL CARD (Streak, Leaderboard etc.) */
+.small-card {
+  width: 100%;
+  max-width: 280px;      /* Card ko bahut zyada failne se rokega */
+  min-height: 150px;     /* Ek decent height */
+  height: fit-content;   /* Sirf content ke jitni jagah lega */
+  margin: 0 auto;        /* Center karne ke liye */
+  
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  background: rgba(30, 41, 59, 0.7); /* Dark slate with transparency */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* 🔥 STREAK TEXT */
+.small-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #ff9f43; /* Orange/Fire color for streak */
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.age-input-box input {
-  flex: 1;
-}
-
-.age-input-box button {
-  padding: 8px 12px;
-  font-size: 12px;
-}
-/* 📊 CHART */
-.chart-card {
-  grid-column: 1 / -1;
-
-  padding: 30px;
-  border-radius: 20px;
-
-  background: rgba(0, 0, 0, 0.25); /* darker background */
-  backdrop-filter: blur(20px);
-
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-}
-.profile-btn {
-  background: linear-gradient(135deg, #36d1dc, #5b86e5);
-}
-
-.btn-group {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.chart-card {
-  grid-column: 1 / -1;
-
-  padding: 30px;
-  border-radius: 20px;
-
-  background: rgba(52, 50, 50, 0.25); /* darker background */
-  backdrop-filter: blur(20px);
-
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-}
-
-.chart-card h3 {
-  color: #ffffff;
-  margin-bottom: 20px;
-  font-size: 20px;
-}
-
-.recharts-cartesian-axis-tick-value {
-  fill: #ffffff !important;
-  font-size: 12px;
-}
-
-.recharts-cartesian-grid line {
-  stroke: rgba(255, 255, 255, 0.2);
-}
-
-.recharts-tooltip-wrapper {
-  background: white !important;
-  color: black !important;
-  border-radius: 8px;
-}
-
-/* 🔥 STREAK */
-.small-card h3 {
-  font-size: 18px;
-}
-
-/* 🏆 LEADERBOARD */
 .small-card p {
-  font-size: 14px;
+  font-size: 24px;       /* Days ko bada dikhayenge */
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(255, 159, 67, 0.4);
 }
 
-.age-display {
-  background: rgba(255,255,255,0.2);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.edit-btn {
-  margin-top: 10px;
-  font-size: 12px;
-  background: transparent;
-  color: white;
-  border: 1px solid white;
-}
-
-/* 📱 RESPONSIVE */
+/* 📱 RESPONSIVE FIX */
 @media (max-width: 768px) {
+  .small-card {
+    max-width: 100%;    /* Mobile par full width le sakta hai */
+    min-height: 120px;
+    padding: 15px;
+  }
+}
+
+@media (min-width: 1100px) {
   .grid-container {
-    grid-template-columns: 1fr;
+    /* 3 Columns for ultra-wide desktop view */
+    grid-template-columns: 2fr 1fr 1fr; 
   }
+  .main-card { grid-column: span 2; }
+  .chart-card { grid-column: 1 / -1; }
+}
 
+@media (max-width: 800px) {
+  .grid-container {
+    grid-template-columns: 1fr; /* Stack cards on mobile */
+  }
   .dashboard {
-    padding: 20px 10px;
-  }
-
-  .input-section {
-    flex-direction: column;
+    padding: 80px 15px 20px;
   }
 }

@@ -1,5 +1,5 @@
 import API from "../api";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 import {
@@ -33,6 +33,9 @@ export default function Dashboard() {
   const [leaders, setLeaders] = useState([]);
 
   const [goalReached, setGoalReached] = useState(false);
+  // 1. Pehle state ko update karein (Initial value 0)
+
+
 
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
@@ -50,20 +53,6 @@ export default function Dashboard() {
     return base;
   };
 
-  // 🚀 Smart goal increase
-  const increaseGoalSmartly = () => {
-    let increase = 1;
-
-    if (age >= 18 && age <= 40) increase = 2;
-
-    if (activity === "heavy") increase += 2;
-    else if (activity === "active") increase += 1;
-
-    setGoal(prev => {
-      const newGoal = prev + increase;
-      return newGoal > 15 ? 15 : newGoal;
-    });
-  };
 
   // getting user age from localStorage and saving it whenever it changes
   useEffect(() => {
@@ -79,7 +68,7 @@ export default function Dashboard() {
     })
       .then(res => setUser(res.data.user))
       .catch(() => navigate("/login"));
-  }, []);
+  }, [token, navigate]);
 
   // 💧 Fetch today's water
   useEffect(() => {
@@ -88,7 +77,7 @@ export default function Dashboard() {
     })
       .then(res => setWater(res.data.total))
       .catch(err => console.log(err));
-  }, []);
+  }, [token]);
 
   // 🎯 Update goal
   useEffect(() => {
@@ -97,6 +86,15 @@ export default function Dashboard() {
       setGoal(newGoal);
     }
   }, [age, activity]);
+
+  // 2. Streak fetch karne ke liye useEffect add karein
+  useEffect(() => {
+    API.get("/water/streak", {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => setStreak(res.data.streak))
+      .catch(err => console.log("Streak error:", err));
+  }, [token, water]); // 'water' dependency isliye taaki glass add karte hi streak update ho sake
 
   // 📅 Daily reset
   useEffect(() => {
@@ -116,6 +114,10 @@ export default function Dashboard() {
     }
   }, []);
 
+  const increaseGoalSmartly = useCallback(() => {
+    setGoal(prev => prev + 2);
+  }, []);
+
   // 🎉 Goal achieved
   useEffect(() => {
     if (water >= goal && water !== 0 && !goalReached) {
@@ -123,17 +125,16 @@ export default function Dashboard() {
         body: "Great job! Stay hydrated 💧"
       });
 
-      increaseGoalSmartly();
       setGoalReached(true);
     }
-  }, [water]);
+  }, [water, goal, goalReached, increaseGoalSmartly]);
 
   // 🔁 Reset goal trigger
   useEffect(() => {
     if (water < goal) {
       setGoalReached(false);
     }
-  }, [water]);
+  }, [water, goal]);
 
   // 🔔 Reminder
   useEffect(() => {
@@ -155,7 +156,7 @@ export default function Dashboard() {
     API.get("/water/weekly", {
       headers: { Authorization: `Bearer ${token}` }
     }).then(res => setWeeklyData(res.data.data));
-  }, []);
+  }, [token]);
 
 
   // leaderboard
@@ -163,7 +164,7 @@ export default function Dashboard() {
     API.get("/water/leaderboard", {
       headers: { Authorization: `Bearer ${token}` }
     }).then(res => setLeaders(res.data.topUsers));
-  }, []);
+  }, [token]);
 
 
   useEffect(() => {
@@ -213,16 +214,6 @@ export default function Dashboard() {
     }
   };
 
-  // 🚪 Logout
-  const logout = async () => {
-    try {
-      await API.get("/auth/logout");
-      localStorage.removeItem("token");
-      navigate("/login");
-    } catch {
-      alert("Logout failed");
-    }
-  };
 
   // 📊 Progress %
   const percentage = Math.min((water / goal) * 100, 100);
@@ -322,8 +313,9 @@ export default function Dashboard() {
           </div>
 
           {/* 🔥 OPTIONAL: CHANGE AGE */}
+
           {age && (
-            <button
+            <button className="button"
               onClick={() => {
                 setAge("");
                 setAgeInput("");
